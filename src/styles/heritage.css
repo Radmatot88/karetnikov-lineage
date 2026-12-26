@@ -2819,3 +2819,456 @@ html, body {
 #view-tree {
   background-color: #FAF6EE !important;
 }
+
+/* ================= WELCOME BANNER FOR FAMILY & FIRST VISIT ================= */
+.welcome-banner {
+  margin: 0 auto 14px;
+  max-width: 960px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FAF5E8 100%);
+  border: 1.5px solid rgba(140, 109, 50, 0.42);
+  box-shadow: 0 4px 14px rgba(74, 66, 59, 0.08);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+.welcome-banner-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--theme-primary);
+  margin-bottom: 4px;
+}
+.welcome-banner-text {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.48;
+}
+.welcome-banner-close {
+  background: transparent;
+  border: 1px solid rgba(140, 109, 50, 0.35);
+  color: var(--text-secondary);
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.welcome-banner-close:hover {
+  background: rgba(122, 28, 28, 0.08);
+  color: var(--theme-primary);
+}
+
+/* ================= SEARCH NAVIGATOR IN 2D TREE HUD ================= */
+.search-nav-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.search-match-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--theme-badge-bg);
+  color: var(--theme-primary);
+  border: 1px solid var(--theme-border-subtle);
+  white-space: nowrap;
+}
+.search-nav-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid var(--theme-border-subtle);
+  background: #FFFFFF;
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+}
+.search-nav-btn:hover {
+  border-color: var(--theme-primary);
+  color: var(--theme-primary);
+}
+
+/* ================= VOICE DICTATION BUTTON (WEB SPEECH API) ================= */
+.voice-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.btn-mic {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(140, 109, 50, 0.45);
+  background: #FFFFFF;
+  color: var(--theme-primary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-mic:hover {
+  background: var(--theme-badge-bg);
+  border-color: var(--theme-primary);
+}
+.btn-mic.listening {
+  background: #B91C1C;
+  border-color: #B91C1C;
+  color: #FFFFFF;
+  animation: micPulse 1.2s ease-in-out infinite;
+}
+.btn-mic.listening .svg-icon {
+  stroke: #FFFFFF;
+}
+@keyframes micPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.35); }
+  50% { box-shadow: 0 0 0 7px rgba(185, 28, 28, 0); }
+}
+
+/* ================= CHRONICLE BOOK READER (#view-book) ================= */
+.book-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.book-toc {
+  background: #FFFFFF;
+  border: 1.5px solid var(--theme-border-subtle);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+}
+.book-toc-head {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--theme-primary);
+  margin-bottom: 4px;
+}
+.book-toc-sub {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+}
+.book-vol-label {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8C6D32;
+  margin: 12px 0 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(140, 109, 50, 0.22);
+}
+.book-toc-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 8px 10px;
+  margin-bottom: 4px;
+  cursor: pointer;
+  color: var(--text-main);
+  font-size: 0.78rem;
+  line-height: 1.32;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.book-toc-item:hover {
+  background: var(--theme-surface-warm);
+  border-color: var(--theme-border-subtle);
+}
+.book-toc-item.active {
+  background: var(--theme-primary);
+  color: #FFFFFF;
+  border-color: var(--theme-primary);
+}
+.book-toc-item .ch-num {
+  font-size: 0.64rem;
+  font-weight: 700;
+  opacity: 0.78;
+}
+.book-reader {
+  background: #FFFFFF;
+  border: 1.5px solid var(--theme-border-subtle);
+  border-radius: 16px;
+  padding: 28px 34px;
+  box-shadow: var(--shadow-card);
+  min-height: 520px;
+}
+.book-reader-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #8C6D32;
+  margin-bottom: 6px;
+}
+.book-reader-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.65rem;
+  line-height: 1.2;
+  color: var(--theme-primary);
+  margin-bottom: 6px;
+}
+.book-reader-subtitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 1.02rem;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+}
+.book-reader-content blockquote {
+  margin: 14px 0 18px;
+  padding: 12px 16px;
+  background: #FAF6EE;
+  border-left: 3.5px solid #8C6D32;
+  border-radius: 0 10px 10px 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 0.94rem;
+  color: #3B332C;
+  line-height: 1.55;
+}
+.book-reader-content h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  color: var(--theme-primary);
+  margin: 20px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(140, 109, 50, 0.25);
+}
+.book-reader-content p {
+  font-size: 0.9rem;
+  line-height: 1.68;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+.book-reader-content ul,
+.book-reader-content ol {
+  margin: 8px 0 14px 22px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+.book-reader-content li {
+  margin-bottom: 4px;
+}
+.book-reader-content hr {
+  border: none;
+  border-top: 1px solid rgba(140, 109, 50, 0.2);
+  margin: 16px 0;
+}
+.book-reader-actions {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(140, 109, 50, 0.25);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ================= EXPEDITION FIELD NOTEBOOK (#view-expedition) ================= */
+.exp-shell {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+.exp-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.exp-region-btn {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1.5px solid var(--theme-border-subtle);
+  background: #FFFFFF;
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.exp-region-btn.active {
+  background: var(--theme-primary);
+  border-color: var(--theme-primary);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px var(--theme-glow);
+}
+.exp-region-btn.active .svg-icon {
+  stroke: #FFFFFF;
+}
+.exp-progress-bar {
+  background: #FFFFFF;
+  border: 1px solid var(--theme-border-subtle);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.exp-progress-track {
+  flex: 1;
+  min-width: 180px;
+  height: 10px;
+  background: #EDE4D4;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.exp-progress-fill {
+  height: 100%;
+  background: #146C43;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+.exp-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--theme-border-subtle);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-card);
+}
+.exp-card.done {
+  border-color: rgba(20, 108, 67, 0.55);
+  background: #F7FCF9;
+}
+.exp-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.exp-check {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  margin-top: 2px;
+  accent-color: #146C43;
+  cursor: pointer;
+}
+.exp-q-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.4;
+}
+.exp-q-meta {
+  font-size: 0.74rem;
+  color: var(--text-dim);
+  margin-top: 3px;
+}
+.exp-hints {
+  margin: 8px 0 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #FAF6EE;
+  border: 1px dashed rgba(140, 109, 50, 0.48);
+  font-size: 0.79rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+.exp-answer-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.exp-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.exp-info-card {
+  background: #FFFFFF;
+  border: 1px solid var(--theme-border-subtle);
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.exp-info-card h4 {
+  font-size: 0.86rem;
+  color: var(--theme-primary);
+  margin-bottom: 6px;
+}
+
+/* Polish gate password eye button & mobile header badge */
+.gate-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.gate-input-wrap .gate-input {
+  padding-right: 46px;
+}
+.gate-eye-btn {
+  position: absolute !important;
+  right: 10px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 6px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .topbar .brand-block > div:last-child > div:first-child {
+    flex-wrap: wrap;
+    gap: 4px !important;
+  }
+  .topbar .brand-title {
+    font-size: 0.88rem !important;
+    line-height: 1.2 !important;
+  }
+  .topbar .user-role-badge {
+    font-size: 0.56rem !important;
+    padding: 2px 7px !important;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 900px) {
+  .book-shell {
+    grid-template-columns: 1fr;
+  }
+  .book-toc {
+    position: static;
+    max-height: 280px;
+  }
+  .book-reader {
+    padding: 20px 18px;
+  }
+}

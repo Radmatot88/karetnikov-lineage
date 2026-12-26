@@ -26,6 +26,7 @@ data/vault/*.ged
 data/raw_scans/
 data/private_docs/
 scratch/
+exports/
 
 # OS & IDE
 .DS_Store
